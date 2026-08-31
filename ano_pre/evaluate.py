@@ -58,7 +58,7 @@ def evaluate(frame_num, layer_nums, input_channels, output_channels,model_path,e
         data_loader = DataLoader(dataset=dataset, batch_size=1, shuffle=False, num_workers=1)
 
         psnrs = np.empty(shape=(len_dataset,),dtype=np.float32)
-        for test_input, _ in data_loader:
+        for test_input in data_loader:
             test_target = test_input[:, -1].cuda()
             test_input = test_input[:, :-1].view(test_input.shape[0], -1, test_input.shape[-2],
                                                  test_input.shape[-1]).cuda()
